@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-monitor"
+version = "0.1.0"
+description = "Personalized scientific literature monitoring framework"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "arxiv>=4.1",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pre-commit>=4.0",
+    "pyright>=1.1.400",
+    "pytest>=8.0",
+    "ruff>=0.17",
+    "sphinx>=8.2",
+]
+
+[project.scripts]
+paper-monitor = "paper_monitor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "integration: tests requiring live network access",
+]
+
+# Linter/type-checker settings live in .dev-config/ to keep this file focused on packaging.
+[tool.ruff]
+extend = ".dev-config/ruff.toml"
+
+[tool.pyright]
+extends = ".dev-config/pyrightconfig.json"

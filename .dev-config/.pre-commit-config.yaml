@@ -1,0 +1,20 @@
+# Local hooks run the tools from .venv, so hooks and manual runs use the same versions.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: .venv/bin/ruff check --fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: .venv/bin/ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: pyright
+        name: pyright
+        entry: .venv/bin/pyright
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false

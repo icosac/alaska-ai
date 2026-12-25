@@ -1,0 +1,24 @@
+storage:
+  backend: sqlite
+  path: data/papers.db
+
+retrieval:
+  default_provider: arxiv
+  default_lookback_days: 7
+  overlap_hours: 48
+
+  providers:
+    arxiv:
+      enabled: true
+      categories:
+        - cs.RO
+        - cs.AI
+        - cs.CV
+        - cs.CL
+        - cs.LG
+      page_size: 100
+      request_delay_seconds: 3
+      max_retries: 3
+
+logging:
+  level: INFO
