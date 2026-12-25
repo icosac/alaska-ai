@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 import paper_monitor.cli as cli
+from paper_monitor.config import RetrievalConfig
 from tests.conftest import FakeProvider, make_paper, utc
 
 
@@ -99,7 +100,7 @@ def test_incremental_uses_checkpoint_with_overlap(
     second = fake_provider.requests[1]
     from datetime import timedelta
 
-    assert second.start == first_end - timedelta(hours=48)
+    assert second.start == first_end - timedelta(hours=RetrievalConfig().overlap_hours)
     assert second.end > first_end
 
 
@@ -110,7 +111,9 @@ def test_incremental_without_checkpoint_uses_lookback(
     assert cli.main(["--config", _config_file(tmp_path, db), "retrieve", "--incremental"]) == 0
     from datetime import timedelta
 
-    assert fake_provider.requests[0].end - fake_provider.requests[0].start == timedelta(days=7)
+    assert fake_provider.requests[0].end - fake_provider.requests[0].start == timedelta(
+        days=RetrievalConfig().default_lookback_days
+    )
 
 
 def test_dry_run_creates_no_database(tmp_path: Path, fake_provider: FakeProvider) -> None:

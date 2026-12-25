@@ -5,7 +5,7 @@ storage:
 retrieval:
   default_provider: arxiv
   default_lookback_days: 7
-  overlap_hours: 48
+  overlap_hours: 168
 
   providers:
     arxiv:

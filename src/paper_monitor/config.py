@@ -182,7 +182,7 @@ class RetrievalConfig:
 
     default_provider: str = "arxiv"
     default_lookback_days: int = 7
-    overlap_hours: int = 48
+    overlap_hours: int = 168
     providers: dict[str, ArxivConfig] = field(default_factory=lambda: {"arxiv": ArxivConfig()})
 
 
@@ -367,7 +367,7 @@ def _parse_retrieval(raw: Any) -> RetrievalConfig:
     lookback = _as_int(data.get("default_lookback_days", 7), "retrieval.default_lookback_days")
     if lookback <= 0:
         raise ValueError("retrieval.default_lookback_days must be positive")
-    overlap = _as_int(data.get("overlap_hours", 48), "retrieval.overlap_hours")
+    overlap = _as_int(data.get("overlap_hours", 168), "retrieval.overlap_hours")
     if overlap < 0:
         raise ValueError("retrieval.overlap_hours must be >= 0")
     providers_raw = data.get("providers", {})

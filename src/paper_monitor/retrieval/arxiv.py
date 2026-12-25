@@ -101,9 +101,6 @@ def split_windows(
 def build_query(categories: list[str], start: datetime, end: datetime) -> str:
     """Build an arXiv API query for ``categories`` in ``[start, end)``.
 
-    ``end`` is exclusive; the API's ``TO`` bound is inclusive and only has
-    minute precision, so it is shifted back one minute.
-
     Parameters
     ----------
     categories : list of str
@@ -127,7 +124,7 @@ def build_query(categories: list[str], start: datetime, end: datetime) -> str:
         raise ValueError("at least one category is required")
     cat_clause = " OR ".join(f"cat:{c}" for c in categories)
     lo = start.astimezone(timezone.utc).strftime(_DATE_FORMAT)
-    hi = (end - timedelta(minutes=1)).astimezone(timezone.utc).strftime(_DATE_FORMAT)
+    hi = end.astimezone(timezone.utc).strftime(_DATE_FORMAT)
     return f"({cat_clause}) AND (submittedDate:[{lo} TO {hi}] OR lastUpdatedDate:[{lo} TO {hi}])"
 
 

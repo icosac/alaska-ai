@@ -1,4 +1,13 @@
-# Paper Monitor
+<p align='center'>
+    <h1 align="center">ALASKA</h1>
+    <h2 align="center">Automated Literature Analysis, Synthesis and Knowledge Augmentation</h2>
+</p>
+
+<p align='center'>
+<a href="https://www.python.org/" target="_blank">
+    <img src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54" target="_blank" />
+</a>
+</p>
 
 A modular Python framework for automated scientific literature
 monitoring, personalized paper recommendation and summarization.
@@ -8,6 +17,17 @@ and storing it in SQLite. Embeddings, LLM ranking, PDF analysis,
 digest delivery, scheduling and feedback are deliberately not
 implemented yet; the data model and provider/storage interfaces are
 designed so those components can consume them without changes here.
+
+## Index
+
+- [Index](#index)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Usage](#usage)
+- [Architecture](#architecture)
+- [Tests](#tests)
+- [Development](#development)
+- [Known limitations](#known-limitations)
 
 ## Installation
 
@@ -36,7 +56,7 @@ storage:
 retrieval:
   default_provider: arxiv
   default_lookback_days: 7
-  overlap_hours: 48
+  overlap_hours: 168
   providers:
     arxiv:
       enabled: true
@@ -68,8 +88,10 @@ python -m paper_monitor retrieve --days 1   # equivalent
 Date semantics: `--start`/`--end` are UTC calendar dates; `--start`
 is inclusive, `--end` covers its whole day (internally the exclusive
 bound is the next midnight). `--days N` is `[now - N days, now)`.
-`--incremental` is `[last successful checkpoint - overlap_hours, now)`,
-falling back to `default_lookback_days` when no checkpoint exists.
+`--incremental` is `[last successful checkpoint - overlap_hours, now)`
+(7 days by default, because arXiv can publish a paper several days after
+its submission date), falling back to `default_lookback_days` when no
+checkpoint exists.
 Contradictory combinations (`--days` with `--start`, `--incremental`
 with `--days`, only one of `--start`/`--end`) are rejected with exit
 code 2. Exit codes: 0 success, 1 partial/failed ingestion, 2 usage or
@@ -130,18 +152,20 @@ RUN_INTEGRATION=1 .venv/bin/python -m pytest tests/integration -q
 ## Development
 
 ```bash
-# once per clone: check every commit
+# once per clone: check every commit and push
 .venv/bin/pre-commit install -c .dev-config/.pre-commit-config.yaml
 # run the checks by hand (tracked files)
 .venv/bin/pre-commit run -c .dev-config/.pre-commit-config.yaml --all-files
 .venv/bin/ruff check --fix . && .venv/bin/ruff format .
 .venv/bin/pyright
+.venv/bin/pytest
 .venv/bin/sphinx-build -W docs docs/_build/html   # then open docs/_build/html/index.html
 ```
 
 The commit hooks run ruff and pyright from `.venv`, so the environment
 must be created there. When ruff changes a file, the commit stops:
-review the change, `git add` it and commit again.
+review the change, `git add` it and commit again. The push hook runs
+pytest and stops the push if a test fails.
 
 Docstrings follow the numpy style. The API pages are regenerated from
 them on every documentation build.

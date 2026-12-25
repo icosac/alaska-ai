@@ -1,4 +1,6 @@
 # Local hooks run the tools from .venv, so hooks and manual runs use the same versions.
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
 repos:
   - repo: local
     hooks:
@@ -18,3 +20,10 @@ repos:
         language: system
         types_or: [python, pyi]
         pass_filenames: false
+      - id: pytest
+        name: pytest
+        entry: .venv/bin/pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

@@ -23,7 +23,8 @@ Both tools follow these on their own, so `ruff`, `pyright` and editor
 language servers all work with no extra flags.
 
 Pre-commit has no such pointer, so its commands need the path to `.pre-commit-config.yaml`.
-`install` saves the path in the git hook, so `git commit` needs nothing extra:
+`install` saves the path in the git hooks, so `git commit` (ruff, pyright) and `git push`
+(pytest) need nothing extra:
 
 ```bash
 .venv/bin/pre-commit install -c .dev-config/.pre-commit-config.yaml

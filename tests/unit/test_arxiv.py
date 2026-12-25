@@ -39,8 +39,8 @@ def test_build_query_combines_categories_and_dates() -> None:
     q = build_query(["cs.RO", "cs.AI"], utc(2026, 12, 1), utc(2026, 12, 8))
     assert q == (
         "(cat:cs.RO OR cat:cs.AI) AND "
-        "(submittedDate:[202612010000 TO 202612072359] OR "
-        "lastUpdatedDate:[202612010000 TO 202612072359])"
+        "(submittedDate:[202612010000 TO 202612080000] OR "
+        "lastUpdatedDate:[202612010000 TO 202612080000])"
     )
 
 
