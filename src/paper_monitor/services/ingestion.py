@@ -1,8 +1,9 @@
 """Ingestion service: retrieval -> normalization -> idempotent storage.
 
-The checkpoint is advanced only after a fully successful run. A
-partial run leaves the checkpoint untouched, and because storage
-upserts are idempotent, re-running the same window is safe.
+The checkpoint is advanced only after a fully successful run without
+``limit`` or ``provider_filters``. A partial run leaves the checkpoint
+untouched, and because storage upserts are idempotent, re-running the same
+window is safe.
 """
 
 from __future__ import annotations
@@ -118,8 +119,8 @@ class IngestionService:
 
         Provider and storage errors for individual papers are reported in the
         result instead of being raised. Unless ``dry_run`` is set, the run is
-        recorded, and a successful run sets the provider's checkpoint to
-        ``end``.
+        recorded, and a successful run without ``limit`` or ``provider_filters``
+        can advance the checkpoint
 
         Parameters
         ----------
