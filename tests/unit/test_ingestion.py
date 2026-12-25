@@ -1,6 +1,7 @@
 from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -52,6 +53,20 @@ def test_checkpoint_ignores_backfill(store: SQLiteStore) -> None:
     svc = IngestionService(FakeProvider([]), store)
     svc.run(utc(2026, 1, 1), utc(2026, 1, 8))
     assert svc.run(utc(2020, 12, 1), utc(2020, 12, 31)).status == "success"
+    assert store.get_checkpoint("arxiv") == utc(2026, 1, 8)
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [{"limit": 1}, {"provider_filters": {"categories": ["cs.RO"]}}],
+    ids=["limit", "provider_filters"],
+)
+def test_checkpoint_ignores_limit_or_provider_filters(
+    store: SQLiteStore, extra: dict[str, Any]
+) -> None:
+    svc = IngestionService(FakeProvider([]), store)
+    svc.run(utc(2026, 1, 1), utc(2026, 1, 8))
+    assert svc.run(utc(2026, 1, 8), utc(2026, 1, 20), **extra).status == "success"
     assert store.get_checkpoint("arxiv") == utc(2026, 1, 8)
 
 

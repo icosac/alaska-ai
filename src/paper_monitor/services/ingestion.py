@@ -217,7 +217,7 @@ class IngestionService:
                     **counts,
                 )
             )
-            if status == "success":
+            if status == "success" and limit is None and not provider_filters:
                 last_checkpoint = self._store.get_checkpoint(self._provider.name)
                 if last_checkpoint is None or (start <= last_checkpoint and end > last_checkpoint):
                     logger.debug(
